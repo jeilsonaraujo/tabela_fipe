@@ -7,7 +7,7 @@ class MarcasViewModel with ChangeNotifier {
   List<MarcaDTO> marcas = [];
   ViewStatus status = ViewStatus.loading;
 
-  loadMarcas() async {
+  loadData() async {
     try {
       emitLoading();
       marcas = await repository.loadMarcas();

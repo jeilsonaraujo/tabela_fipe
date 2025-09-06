@@ -1,10 +1,11 @@
 export 'package:flutter/material.dart';
 export 'package:get_it/get_it.dart';
+export 'package:go_router/go_router.dart';
 export 'package:provider/provider.dart';
-
-export '../data/dto/dtos.dart';
-export '../data/repository/repository.dart';
-export '../widgets/widgets.dart';
-export 'inject.dart';
-export 'service/http_service.dart';
-export 'view_status.dart';
+export 'package:tabela_fipe/core/http_service.dart';
+export 'package:tabela_fipe/core/inject.dart';
+export 'package:tabela_fipe/core/router.dart';
+export 'package:tabela_fipe/core/view_status.dart';
+export 'package:tabela_fipe/data/dto/dtos.dart';
+export 'package:tabela_fipe/data/repository/repository.dart';
+export 'package:tabela_fipe/widgets/widgets.dart';

@@ -12,5 +12,8 @@ setupInject() async {
   getIt.registerLazySingleton<Dio>(() => Dio(baseOptions));
 
   getIt.registerLazySingleton<HttpService>(() => HttpService(getIt<Dio>()));
+
   getIt.registerLazySingleton<Repository>(() => Repository(getIt<HttpService>()));
+
+  await Future.delayed(const Duration(seconds: 3));
 }

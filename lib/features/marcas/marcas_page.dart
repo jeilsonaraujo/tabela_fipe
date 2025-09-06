@@ -4,9 +4,7 @@ import 'package:tabela_fipe/features/marcas/marcas_view_model.dart';
 class MarcasPage extends StatefulWidget {
   const MarcasPage({super.key});
 
-  static Widget create() => ChangeNotifierProvider(
-      create: (context) => MarcasViewModel(getIt<Repository>()),
-      child: const MarcasPage());
+  static Widget create() => ChangeNotifierProvider(create: (context) => MarcasViewModel(getIt<Repository>()), child: const MarcasPage());
 
   @override
   State<MarcasPage> createState() => _MarcasPageState();
@@ -20,7 +18,7 @@ class _MarcasPageState extends State<MarcasPage> {
   void initState() {
     super.initState();
     _viewModel = context.read<MarcasViewModel>();
-    WidgetsBinding.instance.addPostFrameCallback((_) => viewModel.loadMarcas());
+    WidgetsBinding.instance.addPostFrameCallback((_) => viewModel.loadData());
   }
 
   @override
@@ -34,7 +32,7 @@ class _MarcasPageState extends State<MarcasPage> {
         itemCount: viewModel.marcas.length,
         itemBuilder: (context, index) {
           final data = viewModel.marcas[index];
-          return MarcaRow(marca: data.nome);
+          return ItemRow(marca: data.nome, onTap: () => context.go('/marcas/marca_detail/${data.codigo}'));
         },
       ),
     );

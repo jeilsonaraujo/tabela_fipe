@@ -1,2 +1,3 @@
-export 'marca_row.dart';
+export 'item_row.dart';
+export 'splashscreen.dart';
 export 'tf_page.dart';
